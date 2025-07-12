@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=320, height=320, user-scalable=no" />
+  <title>NZXT Custom LCD with Clock</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      width: 320px;
+      height: 320px;
+      background: #0c0c0c;
+      font-family: Arial, sans-serif;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 280px;
+      margin-bottom: 10px;
+    }
+    .badges img {
+      width: 60px;
+      height: auto;
+      filter: drop-shadow(0 0 6px #00ffcc);
+    }
+    .stats {
+      text-align: center;
+      font-size: 20px;
+      line-height: 1.4em;
+    }
+    .clock {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 10px;
+      color: #00ffcc;
+      text-shadow: 0 0 10px #00ffcc;
+    }
+  </style>
+</head>
+<body>
+  <div class="badges">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Nvidia_logo.svg" alt="NVIDIA" />
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/52/AMD_Ryzen_Logo.svg" alt="Ryzen" />
+  </div>
+  <div class="stats">
+    CPU: 43°C<br/>
+    GPU: 49°C<br/>
+    FAN: 1270 RPM
+  </div>
+  <div class="clock" id="clock">--:--:--</div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${h}:${m}:${s}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
